@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>근기능해부학 마스터 - 건운사 대비</title>
+  <title>근기능해부학 마스터 v2.0 - 건운사 대비</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -15,7 +15,6 @@
       --primary-light: #eff6ff;
       --accent: #ef4444;
       --success: #10b981;
-      --warning: #f59e0b;
       --text: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
@@ -29,13 +28,13 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
     header {
       background: #0f172a;
       color: #fff;
-      padding: 18px 20px;
+      padding: 16px 20px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -44,33 +43,33 @@
       align-items: center;
       box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
-    header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    header h1 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
     header .badge {
       background: rgba(59, 130, 246, 0.25);
       color: #93c5fd;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    main { max-width: 780px; margin: 0 auto; padding: 16px; }
 
-    /* 필터 바 */
+    /* 필터 & 컨트롤 */
     .filter-bar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .filter-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      padding: 8px 16px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -79,19 +78,24 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
     .search-input {
-      width: 100%;
-      padding: 12px 16px;
+      flex: 1;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
       outline: none;
     }
     .search-input:focus { border-color: var(--primary); }
 
-    /* 공통 카드 */
+    /* 카드 */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
@@ -105,25 +109,55 @@
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 12px;
-      gap: 12px;
+      gap: 10px;
     }
     .muscle-title { font-size: 1.2rem; font-weight: 800; color: var(--text); }
-    .muscle-en { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
-    .region-tag {
-      font-size: 0.75rem;
+    .en-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .muscle-en { font-size: 0.92rem; color: var(--primary); font-weight: 700; }
+    .tts-btn {
+      border: 1px solid #bfdbfe;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .tts-btn:hover { background: #dbeafe; }
+    .tts-btn.speaking {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .area-tag {
+      font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 8px;
       font-weight: 700;
       white-space: nowrap;
     }
-    .region-upper { background: #dbeafe; color: #1e40af; }
-    .region-lower { background: #dcfce7; color: #166534; }
+    .area-upper { background: #dbeafe; color: #1e40af; }
+    .area-forearm { background: #e0e7ff; color: #3730a3; }
+    .area-lower { background: #dcfce7; color: #166534; }
+    .area-below_knee { background: #fef3c7; color: #92400e; }
 
-    /* 3D SVG 뷰어 박스 */
+    /* 3D SVG 뷰어 */
     .viewer-3d {
       background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
@@ -137,8 +171,8 @@
       top: 10px;
       left: 12px;
       font-size: 0.72rem;
-      color: #94a3b8;
-      background: rgba(15, 23, 42, 0.75);
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.8);
       padding: 3px 8px;
       border-radius: 6px;
       border: 1px solid #334155;
@@ -146,57 +180,77 @@
     .viewer-3d-legend {
       display: flex;
       gap: 12px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #cbd5e1;
       margin-top: 6px;
     }
     .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 
-    /* 세부 항목 리스트 */
+    /* 세부 항목 */
     .detail-grid { display: grid; gap: 8px; }
     .detail-row {
       background: #f8fafc;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .detail-label {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
       color: var(--text-muted);
       margin-bottom: 2px;
-      text-transform: uppercase;
     }
-    .detail-value { color: var(--text); font-weight: 500; }
+    .detail-value { color: var(--text); font-weight: 500; word-break: keep-all; }
 
-    /* 퀴즈 & 오답노트 */
+    /* 한 번에 보기 컴팩트 리스트 */
+    .compact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+    .compact-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .compact-meta { font-size: 0.84rem; color: var(--text-muted); }
+    .compact-meta strong { color: var(--text); font-weight: 600; }
+
+    /* 퀴즈 */
     .quiz-progress {
       display: flex;
       justify-content: space-between;
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-bottom: 10px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .quiz-question {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       line-height: 1.45;
+      word-break: keep-all;
     }
     .option-btn {
       width: 100%;
       text-align: left;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--surface);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       cursor: pointer;
       transition: all 0.15s;
+      line-height: 1.45;
     }
     .option-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
     .option-btn.correct { background: #dcfce7; border-color: var(--success); color: #065f46; font-weight: 700; }
@@ -204,28 +258,34 @@
 
     .primary-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px 16px;
       border: none;
       border-radius: 12px;
       background: var(--primary);
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       margin-top: 8px;
     }
     .primary-btn:hover { background: var(--primary-dark); }
     .secondary-btn {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
+      color: var(--text);
+    }
+    .secondary-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
     }
 
-    /* 단어 연습장 (탭하여 정답 공개) */
+    /* 3D 단어 연습장 */
     .flash-controls {
       display: flex;
       justify-content: space-between;
@@ -237,8 +297,8 @@
       background: #f8fafc;
       border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
       cursor: pointer;
       transition: all 0.15s;
       user-select: none;
@@ -252,16 +312,17 @@
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
     .tap-item.revealed .tap-header { color: var(--primary-dark); }
     .tap-answer {
-      margin-top: 8px;
-      font-size: 0.98rem;
+      margin-top: 7px;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text);
       display: none;
+      word-break: keep-all;
     }
     .tap-item.revealed .tap-answer { display: block; }
 
@@ -288,13 +349,13 @@
       justify-content: center;
       gap: 4px;
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
       position: relative;
     }
     .nav-btn.active { color: var(--primary); font-weight: 800; }
-    .nav-icon { font-size: 1.25rem; }
+    .nav-icon { font-size: 1.2rem; }
     .nav-count {
       position: absolute;
       top: 6px;
@@ -309,7 +370,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
+      padding: 42px 20px;
       color: var(--text-muted);
     }
   </style>
@@ -318,7 +379,7 @@
 
 <header>
   <h1>💪 근기능해부학 마스터</h1>
-  <span class="badge">건운사 빈출 29종</span>
+  <span class="badge" id="header-count">총 0종</span>
 </header>
 
 <main id="app"></main>
@@ -330,7 +391,7 @@
   </button>
   <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
     <span class="nav-icon">✍️</span>
-    <span>실전 퀴즈</span>
+    <span>구역 퀴즈</span>
   </button>
   <button class="nav-btn" data-tab="wrong" onclick="switchTab('wrong')">
     <span class="nav-icon">📌</span>
@@ -344,57 +405,407 @@
 </nav>
 
 <script>
-  // 검증된 상지·하지 핵심 근육 데이터베이스 (건강운동관리사 빈출 위주)
-  const MUSCLES = [
-    // 상지 (11종)
-    { id: "deltoid", region: "upper", koName: "삼각근", enName: "Deltoid", origin: "쇄골 외측 1/3, 견봉, 견갑극", insertion: "상완골 삼각근조면", innervation: "액와신경 (Axillary nerve)", action: "어깨 굽힘·폄·벌림·모음·돌림", zone: "shoulder" },
-    { id: "supraspinatus", region: "upper", koName: "극상근", enName: "Supraspinatus", origin: "견갑골 극상와", insertion: "상완골 대결절 상면", innervation: "견갑상신경 (Suprascapular nerve)", action: "어깨 벌림 초기 개시, 상완골두 안정화", zone: "shoulder" },
-    { id: "infraspinatus", region: "upper", koName: "극하근", enName: "Infraspinatus", origin: "견갑골 극하와", insertion: "상완골 대결절 후면", innervation: "견갑상신경 (Suprascapular nerve)", action: "어깨 가쪽돌림(외회전)", zone: "shoulder" },
-    { id: "teres_minor", region: "upper", koName: "소원근", enName: "Teres minor", origin: "견갑골 가쪽모서리 상부", insertion: "상완골 대결절 하면", innervation: "액와신경 (Axillary nerve)", action: "어깨 가쪽돌림(외회전)", zone: "shoulder" },
-    { id: "subscapularis", region: "upper", koName: "견갑하근", enName: "Subscapularis", origin: "견갑골 견갑하와", insertion: "상완골 소결절", innervation: "상·하 견갑하신경 (Upper & Lower subscapular n.)", action: "어깨 안쪽돌림(내회전)", zone: "shoulder" },
-    { id: "pectoralis_major", region: "upper", koName: "대흉근", enName: "Pectoralis major", origin: "쇄골 내측, 흉골·늑연골(1~6번)", insertion: "상완골 대결절능", innervation: "외측·내측 흉근신경 (Lateral & Medial pectoral n.)", action: "어깨 모음·안쪽돌림·굽힘(쇄골부)", zone: "chest" },
-    { id: "latissimus_dorsi", region: "upper", koName: "광배근", enName: "Latissimus dorsi", origin: "T7~L5 극돌기, 흉요근막, 장골능", insertion: "상완골 소결절능", innervation: "흉배신경 (Thoracodorsal nerve)", action: "어깨 폄·모음·안쪽돌림", zone: "back" },
-    { id: "biceps_brachii", region: "upper", koName: "상완이두근", enName: "Biceps brachii", origin: "장두: 관절상결절 / 단두: 오구돌기", insertion: "요골조면, 상완근막", innervation: "근피신경 (Musculocutaneous nerve)", action: "팔꿈치 굽힘, 아래팔 뒤침(회외)", zone: "arm" },
-    { id: "brachialis", region: "upper", koName: "상완근", enName: "Brachialis", origin: "상완골 원위 전면", insertion: "척골조면, 근돌기", innervation: "근피신경(일부 요골신경)", action: "팔꿈치 굽힘", zone: "arm" },
-    { id: "brachioradialis", region: "upper", koName: "상완요골근", enName: "Brachioradialis", origin: "상완골 외측상과능", insertion: "요골 경상돌기", innervation: "요골신경 (Radial nerve)", action: "팔꿈치 굽힘(중립 자세에서 유리)", zone: "forearm" },
-    { id: "triceps_brachii", region: "upper", koName: "상완삼두근", enName: "Triceps brachii", origin: "장두: 관절하결절 / 외·내측두: 상완골 후면", insertion: "척골 주두", innervation: "요골신경 (Radial nerve)", action: "팔꿈치 폄, 장두는 어깨 폄·모음 보조", zone: "arm" },
+  // 구역 정의: all(전체), upper(상지: 어깨·상완), forearm(아래팔: 전완), lower(하지: 고관절·대퇴), below_knee(무릎아래: 하퇴)
+  const AREAS = {
+    all: { label: "전체", badgeClass: "" },
+    upper: { label: "상지", badgeClass: "area-upper" },
+    forearm: { label: "아래팔", badgeClass: "area-forearm" },
+    lower: { label: "하지", badgeClass: "area-lower" },
+    below_knee: { label: "무릎아래", badgeClass: "area-below_knee" }
+  };
 
-    // 하지 (18종)
-    { id: "iliopsoas", region: "lower", koName: "장요근 (대요근+장골근)", enName: "Iliopsoas", origin: "대요근: T12~L5 횡돌기·추체 / 장골근: 장골와", insertion: "대퇴골 소전자", innervation: "요신경총·대퇴신경 (Lumbar plexus, Femoral n.)", action: "엉덩관절 굽힘", zone: "hip" },
-    { id: "gluteus_maximus", region: "lower", koName: "대둔근", enName: "Gluteus maximus", origin: "장골 후면, 천골·미골 측면, 천결절인대", insertion: "장경인대, 대퇴골 둔근조면", innervation: "하둔신경 (Inferior gluteal nerve)", action: "엉덩관절 폄·가쪽돌림", zone: "glute" },
-    { id: "gluteus_medius", region: "lower", koName: "중둔근", enName: "Gluteus medius", origin: "장골 외측면(전·후둔선 사이)", insertion: "대퇴골 대결절 외측면", innervation: "상둔신경 (Superior gluteal nerve)", action: "엉덩관절 벌림, 전섬유 안쪽돌림, 골반 안정화", zone: "glute" },
-    { id: "gluteus_minimus", region: "lower", koName: "소둔근", enName: "Gluteus minimus", origin: "장골 외측면(전·하둔선 사이)", insertion: "대퇴골 대결절 전면", innervation: "상둔신경 (Superior gluteal nerve)", action: "엉덩관절 벌림·안쪽돌림", zone: "glute" },
-    { id: "rectus_femoris", region: "lower", koName: "대퇴직근", enName: "Rectus femoris", origin: "전하장골극(AIIS), 관골구 상연", insertion: "슬개골 기저부 → 슬개건 → 경골조면", innervation: "대퇴신경 (Femoral nerve)", action: "무릎 폄, 엉덩관절 굽힘", zone: "thigh_front" },
-    { id: "vastus_lateralis", region: "lower", koName: "외측광근", enName: "Vastus lateralis", origin: "대퇴골 대전자인선, 조선 외측순", insertion: "슬개골 → 경골조면", innervation: "대퇴신경 (Femoral nerve)", action: "무릎 폄", zone: "thigh_front" },
-    { id: "vastus_medialis", region: "lower", koName: "내측광근", enName: "Vastus medialis", origin: "대퇴골 전자간선, 조선 내측순", insertion: "슬개골 → 경골조면", innervation: "대퇴신경 (Femoral nerve)", action: "무릎 폄(원위 섬유는 슬개골 내측 안정화)", zone: "thigh_front" },
-    { id: "vastus_intermedius", region: "lower", koName: "중간광근", enName: "Vastus intermedius", origin: "대퇴골 전·외측면 상부 2/3", insertion: "슬개골 → 경골조면", innervation: "대퇴신경 (Femoral nerve)", action: "무릎 폄", zone: "thigh_front" },
-    { id: "sartorius", region: "lower", koName: "봉공근", enName: "Sartorius", origin: "전상장골극(ASIS)", insertion: "경골 내측면 상부(거위발)", innervation: "대퇴신경 (Femoral nerve)", action: "엉덩관절 굽힘·벌림·가쪽돌림, 무릎 굽힘", zone: "thigh_front" },
-    { id: "biceps_femoris", region: "lower", koName: "대퇴이두근", enName: "Biceps femoris", origin: "장두: 좌골결절 / 단두: 대퇴골 조선 외측순", insertion: "비골두", innervation: "좌골신경(장두 경골부, 단두 총비골신경)", action: "무릎 굽힘·가쪽돌림, 장두는 엉덩관절 폄", zone: "thigh_back" },
-    { id: "semitendinosus", region: "lower", koName: "반건양근", enName: "Semitendinosus", origin: "좌골결절", insertion: "경골 내측면 상부(거위발)", innervation: "좌골신경(경골신경부)", action: "무릎 굽힘·안쪽돌림, 엉덩관절 폄", zone: "thigh_back" },
-    { id: "semimembranosus", region: "lower", koName: "반막양근", enName: "Semimembranosus", origin: "좌골결절", insertion: "경골 내측과 후면", innervation: "좌골신경(경골신경부)", action: "무릎 굽힘·안쪽돌림, 엉덩관절 폄", zone: "thigh_back" },
-    { id: "adductor_longus", region: "lower", koName: "장내전근", enName: "Adductor longus", origin: "치골 결합·치골능", insertion: "대퇴골 조선 중간 1/3", innervation: "폐쇄신경 (Obturator nerve)", action: "엉덩관절 모음·굽힘", zone: "thigh_inner" },
-    { id: "adductor_magnus", region: "lower", koName: "대내전근", enName: "Adductor magnus", origin: "치골하·좌골지, 좌골결절", insertion: "대퇴골 조선·내전근결절", innervation: "폐쇄신경, 좌골신경(내전근부)", action: "엉덩관절 모음, 후섬유는 엉덩관절 폄", zone: "thigh_inner" },
-    { id: "gracilis", region: "lower", koName: "박근", enName: "Gracilis", origin: "치골 하부·치골지", insertion: "경골 내측면 상부(거위발)", innervation: "폐쇄신경 (Obturator nerve)", action: "엉덩관절 모음, 무릎 굽힘·안쪽돌림", zone: "thigh_inner" },
-    { id: "tibialis_anterior", region: "lower", koName: "전경골근", enName: "Tibialis anterior", origin: "경골 외측과·상부 1/2 외측면, 골간막", insertion: "내측 설상골, 제1중족골저", innervation: "심비골신경 (Deep fibular/peroneal nerve)", action: "발목 발등굽힘(배측굴곡), 발 안쪽번짐(내번)", zone: "calf_front" },
-    { id: "gastrocnemius", region: "lower", koName: "비복근", enName: "Gastrocnemius", origin: "내·외측두: 대퇴골 내·외측과 후면", insertion: "종골(아킬레스건)", innervation: "경골신경 (Tibial nerve)", action: "발목 발바닥굽힘(저측굴곡), 무릎 굽힘", zone: "calf_back" },
-    { id: "soleus", region: "lower", koName: "가자미근", enName: "Soleus", origin: "비골두·상부 후면, 경골 가자미근선", insertion: "종골(아킬레스건)", innervation: "경골신경 (Tibial nerve)", action: "발목 발바닥굽힘(저측굴곡)", zone: "calf_back" }
+  // 상지 + 아래팔(손 세부근육 제외) + 하지 + 무릎아래 핵심 근육 데이터
+  const MUSCLES = [
+    // 1. 상지 (어깨·상완)
+    {
+      id: "deltoid", area: "upper", koName: "삼각근", enName: "Deltoid",
+      origin: "쇄골 외측 1/3(Lateral third of clavicle), 견봉(Acromion), 견갑극(Spine of scapula)",
+      insertion: "상완골 삼각근조면(Deltoid tuberosity of humerus)",
+      innervation: "액와신경(겨드랑신경, Axillary nerve)",
+      action: "어깨 굽힘(Flexion)·폄(Extension)·벌림(Abduction)·모음(Adduction)·돌림(Rotation)",
+      zone: "shoulder"
+    },
+    {
+      id: "supraspinatus", area: "upper", koName: "극상근", enName: "Supraspinatus",
+      origin: "견갑골 극상와(Supraspinous fossa of scapula)",
+      insertion: "상완골 대결절 상면(Superior facet of greater tubercle of humerus)",
+      innervation: "견갑상신경(견갑위신경, Suprascapular nerve)",
+      action: "어깨 벌림 초기 개시, 상완골두(Humeral head) 안정화",
+      zone: "shoulder"
+    },
+    {
+      id: "infraspinatus", area: "upper", koName: "극하근", enName: "Infraspinatus",
+      origin: "견갑골 극하와(Infraspinous fossa of scapula)",
+      insertion: "상완골 대결절 후면(Posterior facet of greater tubercle of humerus)",
+      innervation: "견갑상신경(견갑위신경, Suprascapular nerve)",
+      action: "어깨 가쪽돌림(외회전, External rotation)",
+      zone: "shoulder"
+    },
+    {
+      id: "teres_minor", area: "upper", koName: "소원근", enName: "Teres minor",
+      origin: "견갑골 가쪽모서리 상부(Upper lateral border of scapula)",
+      insertion: "상완골 대결절 하면(Inferior facet of greater tubercle of humerus)",
+      innervation: "액와신경(겨드랑신경, Axillary nerve)",
+      action: "어깨 가쪽돌림(외회전, External rotation)",
+      zone: "shoulder"
+    },
+    {
+      id: "subscapularis", area: "upper", koName: "견갑하근", enName: "Subscapularis",
+      origin: "견갑골 견갑하와(Subscapular fossa of scapula)",
+      insertion: "상완골 소결절(Lesser tubercle of humerus)",
+      innervation: "상·하 견갑하신경(위·아래 견갑밑신경, Upper & Lower subscapular nerves)",
+      action: "어깨 안쪽돌림(내회전, Internal rotation)",
+      zone: "shoulder"
+    },
+    {
+      id: "pectoralis_major", area: "upper", koName: "대흉근", enName: "Pectoralis major",
+      origin: "쇄골 내측(Medial half of clavicle), 흉골·늑연골 1~6번(Sternum & costal cartilages 1-6)",
+      insertion: "상완골 대결절능(Crest of greater tubercle of humerus)",
+      innervation: "외측·내측 흉근신경(가쪽·안쪽 가슴신경, Lateral & Medial pectoral nerves)",
+      action: "어깨 모음(Adduction)·안쪽돌림(Internal rotation)·굽힘(쇄골부)",
+      zone: "chest"
+    },
+    {
+      id: "latissimus_dorsi", area: "upper", koName: "광배근", enName: "Latissimus dorsi",
+      origin: "T7~L5 극돌기(Spinous processes of T7-L5), 흉요근막(Thoracolumbar fascia), 장골능(Iliac crest)",
+      insertion: "상완골 소결절능(Crest of lesser tubercle / Intertubercular sulcus of humerus)",
+      innervation: "흉배신경(가슴등신경, Thoracodorsal nerve)",
+      action: "어깨 폄(Extension)·모음(Adduction)·안쪽돌림(Internal rotation)",
+      zone: "back"
+    },
+    {
+      id: "biceps_brachii", area: "upper", koName: "상완이두근", enName: "Biceps brachii",
+      origin: "장두: 관절상결절(Supraglenoid tubercle) / 단두: 오구돌기(Coracoid process)",
+      insertion: "요골조면(Radial tuberosity), 상완근막(Bicipital aponeurosis)",
+      innervation: "근피신경(근육피부신경, Musculocutaneous nerve)",
+      action: "팔꿈치 굽힘(Elbow flexion), 아래팔 뒤침(회외, Supination)",
+      zone: "arm"
+    },
+    {
+      id: "brachialis", area: "upper", koName: "상완근", enName: "Brachialis",
+      origin: "상완골 원위 전면(Distal anterior surface of humerus)",
+      insertion: "척골조면(Tuberosity of ulna), 근돌기(Coronoid process of ulna)",
+      innervation: "근피신경(근육피부신경, Musculocutaneous nerve, 일부 요골신경/노신경)",
+      action: "팔꿈치 굽힘(Elbow flexion)",
+      zone: "arm"
+    },
+    {
+      id: "triceps_brachii", area: "upper", koName: "상완삼두근", enName: "Triceps brachii",
+      origin: "장두: 관절하결절(Infraglenoid tubercle) / 외·내측두: 상완골 후면(Posterior humerus)",
+      insertion: "척골 주두(Olecranon of ulna)",
+      innervation: "요골신경(노신경, Radial nerve)",
+      action: "팔꿈치 폄(Elbow extension), 장두는 어깨 폄·모음 보조",
+      zone: "arm"
+    },
+
+    // 2. 아래팔 (전완 - 손 세부근육 제외)
+    {
+      id: "brachioradialis", area: "forearm", koName: "상완요골근", enName: "Brachioradialis",
+      origin: "상완골 외측상과능(Lateral supracondylar ridge of humerus)",
+      insertion: "요골 경상돌기(Styloid process of radius)",
+      innervation: "요골신경(노신경, Radial nerve)",
+      action: "팔꿈치 굽힘(Elbow flexion, 중립 자세에서 유리)",
+      zone: "forearm"
+    },
+    {
+      id: "pronator_teres", area: "forearm", koName: "원회내근", enName: "Pronator teres",
+      origin: "상완골 내측상과(Medial epicondyle of humerus), 척골 근돌기(Coronoid process of ulna)",
+      insertion: "요골 외측면 중간부(Middle of lateral surface of radius)",
+      innervation: "정중신경(중간신경, Median nerve)",
+      action: "아래팔 엎침(회내, Pronation), 팔꿈치 굽힘 보조",
+      zone: "forearm"
+    },
+    {
+      id: "pronator_quadratus", area: "forearm", koName: "방형회내근", enName: "Pronator quadratus",
+      origin: "척골 원위 1/4 전면(Distal quarter of anterior ulna)",
+      insertion: "요골 원위 1/4 전면(Distal quarter of anterior radius)",
+      innervation: "정중신경 전골간신경(중간신경 앞뼈사이신경, Anterior interosseous nerve)",
+      action: "아래팔 엎침(회내, Pronation)",
+      zone: "forearm"
+    },
+    {
+      id: "supinator", area: "forearm", koName: "회외근", enName: "Supinator",
+      origin: "상완골 외측상과(Lateral epicondyle of humerus), 척골 회외근능(Supinator crest of ulna)",
+      insertion: "요골 근위 1/3 외측면(Proximal third of lateral radius)",
+      innervation: "요골신경 후골간신경(노신경 뒤뼈사이신경, Posterior interosseous nerve)",
+      action: "아래팔 뒤침(회외, Supination)",
+      zone: "forearm"
+    },
+    {
+      id: "flexor_carpi_radialis", area: "forearm", koName: "요측수근굴근", enName: "Flexor carpi radialis",
+      origin: "상완골 내측상과(Medial epicondyle of humerus)",
+      insertion: "제2·3중수골저(Base of 2nd & 3rd metacarpals)",
+      innervation: "정중신경(중간신경, Median nerve)",
+      action: "손목 굽힘(Wrist flexion), 손목 노쪽편향(요측편향·외전, Radial deviation)",
+      zone: "forearm"
+    },
+    {
+      id: "flexor_carpi_ulnaris", area: "forearm", koName: "척측수근굴근", enName: "Flexor carpi ulnaris",
+      origin: "상완골 내측상과(Medial epicondyle of humerus), 척골 주두·후연(Olecranon & posterior border of ulna)",
+      insertion: "두상골(Pisiform), 유구골(Hamate), 제5중수골저(Base of 5th metacarpal)",
+      innervation: "척골신경(자신경, Ulnar nerve)",
+      action: "손목 굽힘(Wrist flexion), 손목 자쪽편향(척측편향·내전, Ulnar deviation)",
+      zone: "forearm"
+    },
+    {
+      id: "palmaris_longus", area: "forearm", koName: "장장근", enName: "Palmaris longus",
+      origin: "상완골 내측상과(Medial epicondyle of humerus)",
+      insertion: "손바닥널힘줄(수장건막, Palmar aponeurosis)",
+      innervation: "정중신경(중간신경, Median nerve)",
+      action: "손목 굽힘(Wrist flexion), 손바닥널힘줄 긴장",
+      zone: "forearm"
+    },
+    {
+      id: "flexor_digitorum_superficialis", area: "forearm", koName: "천지굴근", enName: "Flexor digitorum superficialis",
+      origin: "상완골 내측상과(Medial epicondyle), 척골 근돌기(Coronoid process), 요골 전연(Anterior border of radius)",
+      insertion: "제2~5손가락 중간지골 양측면(Sides of middle phalanges of digits 2-5)",
+      innervation: "정중신경(중간신경, Median nerve)",
+      action: "제2~5손가락 근위지절관절(PIP) 굽힘, 손목 굽힘 보조",
+      zone: "forearm"
+    },
+    {
+      id: "flexor_digitorum_profundus", area: "forearm", koName: "심지굴근", enName: "Flexor digitorum profundus",
+      origin: "척골 근위 3/4 전·내측면(Proximal 3/4 of anterior & medial ulna), 골간막(Interosseous membrane)",
+      insertion: "제2~5손가락 원위지골 기저부 전면(Palmar base of distal phalanges of digits 2-5)",
+      innervation: "2·3수지: 정중신경 전골간신경(Median AIN) / 4·5수지: 척골신경(자신경, Ulnar nerve)",
+      action: "제2~5손가락 원위지절관절(DIP) 굽힘, 손목 굽힘 보조",
+      zone: "forearm"
+    },
+    {
+      id: "flexor_pollicis_longus", area: "forearm", koName: "장무지굴근", enName: "Flexor pollicis longus",
+      origin: "요골 전면 중부(Anterior surface of radius), 골간막(Interosseous membrane)",
+      insertion: "엄지(제1수지) 원위지골 기저부 전면(Palmar base of distal phalanx of thumb)",
+      innervation: "정중신경 전골간신경(중간신경 앞뼈사이신경, Anterior interosseous nerve)",
+      action: "엄지손가락 원위지절관절(IP) 굽힘",
+      zone: "forearm"
+    },
+    {
+      id: "extensor_carpi_radialis", area: "forearm", koName: "요측수근신근(장·단)", enName: "Extensor carpi radialis longus & brevis",
+      origin: "상완골 외측상과능(장, Lateral supracondylar ridge), 외측상과(단, Lateral epicondyle)",
+      insertion: "제2중수골저(장, 2nd metacarpal base), 제3중수골저(단, 3rd metacarpal base)",
+      innervation: "요골신경(노신경, Radial nerve, 단측은 후골간신경)",
+      action: "손목 폄(Wrist extension), 손목 노쪽편향(요측편향·외전, Radial deviation)",
+      zone: "forearm"
+    },
+    {
+      id: "extensor_carpi_ulnaris", area: "forearm", koName: "척측수근신근", enName: "Extensor carpi ulnaris",
+      origin: "상완골 외측상과(Lateral epicondyle of humerus), 척골 후연(Posterior border of ulna)",
+      insertion: "제5중수골저 기저부(Base of 5th metacarpal)",
+      innervation: "요골신경 후골간신경(노신경 뒤뼈사이신경, Posterior interosseous nerve)",
+      action: "손목 폄(Wrist extension), 손목 자쪽편향(척측편향·내전, Ulnar deviation)",
+      zone: "forearm"
+    },
+    {
+      id: "extensor_digitorum", area: "forearm", koName: "총지신근", enName: "Extensor digitorum",
+      origin: "상완골 외측상과(Lateral epicondyle of humerus)",
+      insertion: "제2~5손가락 신전건건막(Extensor expansion of digits 2-5)",
+      innervation: "요골신경 후골간신경(노신경 뒤뼈사이신경, Posterior interosseous nerve)",
+      action: "제2~5손가락 폄(Finger extension), 손목 폄 보조",
+      zone: "forearm"
+    },
+
+    // 3. 하지 (고관절·대퇴)
+    {
+      id: "iliopsoas", area: "lower", koName: "장요근(대요근+장골근)", enName: "Iliopsoas",
+      origin: "대요근: T12~L5 횡돌기·추체(Transverse processes & bodies of T12-L5) / 장골근: 장골와(Iliac fossa)",
+      insertion: "대퇴골 소전자(Lesser trochanter of femur)",
+      innervation: "요신경총·대퇴신경(허리신경얼기·넙다리신경, Lumbar plexus & Femoral nerve)",
+      action: "엉덩관절 굽힘(Hip flexion)",
+      zone: "hip"
+    },
+    {
+      id: "gluteus_maximus", area: "lower", koName: "대둔근", enName: "Gluteus maximus",
+      origin: "장골 후면(Posterior gluteal line of ilium), 천골·미골 측면(Sacrum & coccyx), 천결절인대(Sacrotuberous ligament)",
+      insertion: "장경인대(Iliotibial tract), 대퇴골 둔근조면(Gluteal tuberosity of femur)",
+      innervation: "하둔신경(아래둔신경, Inferior gluteal nerve)",
+      action: "엉덩관절 폄(Hip extension)·가쪽돌림(외회전, External rotation)",
+      zone: "glute"
+    },
+    {
+      id: "gluteus_medius", area: "lower", koName: "중둔근", enName: "Gluteus medius",
+      origin: "장골 외측면(Outer surface of ilium between anterior & posterior gluteal lines)",
+      insertion: "대퇴골 대결절 외측면(Lateral surface of greater trochanter of femur)",
+      innervation: "상둔신경(위둔신경, Superior gluteal nerve)",
+      action: "엉덩관절 벌림(Hip abduction), 전섬유 안쪽돌림, 골반 안정화",
+      zone: "glute"
+    },
+    {
+      id: "gluteus_minimus", area: "lower", koName: "소둔근", enName: "Gluteus minimus",
+      origin: "장골 외측면(Outer surface of ilium between anterior & inferior gluteal lines)",
+      insertion: "대퇴골 대결절 전면(Anterior surface of greater trochanter of femur)",
+      innervation: "상둔신경(위둔신경, Superior gluteal nerve)",
+      action: "엉덩관절 벌림(Hip abduction)·안쪽돌림(내회전, Internal rotation)",
+      zone: "glute"
+    },
+    {
+      id: "rectus_femoris", area: "lower", koName: "대퇴직근", enName: "Rectus femoris",
+      origin: "전하장골극(AIIS, Anterior inferior iliac spine), 관골구 상연(Supra-acetabular groove)",
+      insertion: "슬개골 기저부(Base of patella) → 슬개건(Patellar ligament) → 경골조면(Tibial tuberosity)",
+      innervation: "대퇴신경(넙다리신경, Femoral nerve)",
+      action: "무릎 폄(Knee extension), 엉덩관절 굽힘(Hip flexion)",
+      zone: "thigh_front"
+    },
+    {
+      id: "vastus_lateralis", area: "lower", koName: "외측광근", enName: "Vastus lateralis",
+      origin: "대퇴골 대전자인선(Greater trochanter), 대퇴골 조선 외측순(Lateral lip of linea aspera)",
+      insertion: "슬개골(Patella) → 슬개건(Patellar ligament) → 경골조면(Tibial tuberosity)",
+      innervation: "대퇴신경(넙다리신경, Femoral nerve)",
+      action: "무릎 폄(Knee extension)",
+      zone: "thigh_front"
+    },
+    {
+      id: "vastus_medialis", area: "lower", koName: "내측광근", enName: "Vastus medialis",
+      origin: "대퇴골 전자간선(Intertrochanteric line), 대퇴골 조선 내측순(Medial lip of linea aspera)",
+      insertion: "슬개골(Patella) → 슬개건(Patellar ligament) → 경골조면(Tibial tuberosity)",
+      innervation: "대퇴신경(넙다리신경, Femoral nerve)",
+      action: "무릎 폄(Knee extension, 원위 섬유는 슬개골 내측 안정화)",
+      zone: "thigh_front"
+    },
+    {
+      id: "vastus_intermedius", area: "lower", koName: "중간광근", enName: "Vastus intermedius",
+      origin: "대퇴골 전·외측면 상부 2/3(Anterior & lateral surfaces of proximal 2/3 of femur)",
+      insertion: "슬개골(Patella) → 슬개건(Patellar ligament) → 경골조면(Tibial tuberosity)",
+      innervation: "대퇴신경(넙다리신경, Femoral nerve)",
+      action: "무릎 폄(Knee extension)",
+      zone: "thigh_front"
+    },
+    {
+      id: "sartorius", area: "lower", koName: "봉공근", enName: "Sartorius",
+      origin: "전상장골극(ASIS, Anterior superior iliac spine)",
+      insertion: "경골 내측면 상부(거위발, Pes anserinus on medial proximal tibia)",
+      innervation: "대퇴신경(넙다리신경, Femoral nerve)",
+      action: "엉덩관절 굽힘·벌림·가쪽돌림, 무릎 굽힘(Knee flexion)",
+      zone: "thigh_front"
+    },
+    {
+      id: "biceps_femoris", area: "lower", koName: "대퇴이두근", enName: "Biceps femoris",
+      origin: "장두: 좌골결절(Ischial tuberosity) / 단두: 대퇴골 조선 외측순(Lateral lip of linea aspera)",
+      insertion: "비골두(종아리뼈머리, Head of fibula)",
+      innervation: "좌골신경(궁둥신경, Sciatic nerve: 장두 경골부/정강신경부, 단두 총비골신경/온종아리신경부)",
+      action: "무릎 굽힘·가쪽돌림(외회전), 장두는 엉덩관절 폄 보조",
+      zone: "thigh_back"
+    },
+    {
+      id: "semitendinosus", area: "lower", koName: "반건양근", enName: "Semitendinosus",
+      origin: "좌골결절(Ischial tuberosity)",
+      insertion: "경골 내측면 상부(거위발, Pes anserinus on medial proximal tibia)",
+      innervation: "좌골신경 경골신경부(궁둥신경 정강신경부, Tibial division of sciatic nerve)",
+      action: "무릎 굽힘·안쪽돌림(내회전), 엉덩관절 폄 보조",
+      zone: "thigh_back"
+    },
+    {
+      id: "semimembranosus", area: "lower", koName: "반막양근", enName: "Semimembranosus",
+      origin: "좌골결절(Ischial tuberosity)",
+      insertion: "경골 내측과 후면(Posterior aspect of medial condyle of tibia)",
+      innervation: "좌골신경 경골신경부(궁둥신경 정강신경부, Tibial division of sciatic nerve)",
+      action: "무릎 굽힘·안쪽돌림(내회전), 엉덩관절 폄 보조",
+      zone: "thigh_back"
+    },
+    {
+      id: "adductor_longus", area: "lower", koName: "장내전근", enName: "Adductor longus",
+      origin: "치골 결합·치골능(Anterior pubis & pubic crest)",
+      insertion: "대퇴골 조선 중간 1/3(Middle third of linea aspera of femur)",
+      innervation: "폐쇄신경(폐쇄구멍신경, Obturator nerve)",
+      action: "엉덩관절 모음(Hip adduction)·굽힘 보조",
+      zone: "thigh_inner"
+    },
+    {
+      id: "adductor_magnus", area: "lower", koName: "대내전근", enName: "Adductor magnus",
+      origin: "치골하·좌골지(Inferior ramus of pubis & ramus of ischium), 좌골결절(Ischial tuberosity)",
+      insertion: "대퇴골 조선(Linea aspera), 대퇴골 내전근결절(Adductor tubercle of femur)",
+      innervation: "폐쇄신경·좌골신경 내전근부(폐쇄구멍신경·궁둥신경, Obturator & Sciatic nerves)",
+      action: "엉덩관절 모음(Adduction), 후섬유는 엉덩관절 폄 보조",
+      zone: "thigh_inner"
+    },
+    {
+      id: "gracilis", area: "lower", koName: "박근", enName: "Gracilis",
+      origin: "치골 하부·치골지(Inferior body & ramus of pubis)",
+      insertion: "경골 내측면 상부(거위발, Pes anserinus on medial proximal tibia)",
+      innervation: "폐쇄신경(폐쇄구멍신경, Obturator nerve)",
+      action: "엉덩관절 모음(Adduction), 무릎 굽힘·안쪽돌림 보조",
+      zone: "thigh_inner"
+    },
+
+    // 4. 무릎아래 (하퇴)
+    {
+      id: "tibialis_anterior", area: "below_knee", koName: "전경골근", enName: "Tibialis anterior",
+      origin: "경골 외측과(Lateral condyle of tibia), 경골 상부 1/2 외측면, 골간막(Interosseous membrane)",
+      insertion: "내측 설상골(Medial cuneiform), 제1중족골저(Base of 1st metatarsal)",
+      innervation: "심비골신경(깊은종아리신경, Deep fibular/peroneal nerve)",
+      action: "발목 발등굽힘(배측굴곡, Dorsiflexion), 발 안쪽번짐(내번, Inversion)",
+      zone: "calf_front"
+    },
+    {
+      id: "gastrocnemius", area: "below_knee", koName: "비복근", enName: "Gastrocnemius",
+      origin: "내·외측두: 대퇴골 내·외측과 후면(Medial & lateral condyles of femur)",
+      insertion: "종골(발꿈치뼈, Calcaneus via calcaneal/Achilles tendon)",
+      innervation: "경골신경(정강신경, Tibial nerve)",
+      action: "발목 발바닥굽힘(저측굴곡, Plantarflexion), 무릎 굽힘 보조",
+      zone: "calf_back"
+    },
+    {
+      id: "soleus", area: "below_knee", koName: "가자미근", enName: "Soleus",
+      origin: "비골두·상부 후면(Head & proximal posterior fibula), 경골 가자미근선(Soleal line of tibia)",
+      insertion: "종골(발꿈치뼈, Calcaneus via calcaneal/Achilles tendon)",
+      innervation: "경골신경(정강신경, Tibial nerve)",
+      action: "발목 발바닥굽힘(저측굴곡, Plantarflexion)",
+      zone: "calf_back"
+    }
   ];
 
-  // 부위별 3D 입체 셰이딩 SVG 생성기 (외부 이미지 깨짐 없이 모든 근육 하이라이트)
+  // 영어 발음 듣기 (Web Speech API)
+  let currentSpeakingId = null;
+  function speakEnglish(text, btnId) {
+    if (!("speechSynthesis" in window)) {
+      alert("이 브라우저는 음성 발음 기능을 지원하지 않습니다.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const cleanText = text.split("(")[0].trim();
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+
+    currentSpeakingId = btnId;
+    updateSpeakButtons();
+
+    utter.onend = () => {
+      currentSpeakingId = null;
+      updateSpeakButtons();
+    };
+    utter.onerror = () => {
+      currentSpeakingId = null;
+      updateSpeakButtons();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function updateSpeakButtons() {
+    document.querySelectorAll(".tts-btn").forEach(btn => {
+      btn.classList.toggle("speaking", btn.dataset.ttsId === currentSpeakingId);
+    });
+  }
+
+  function renderSpeakBtn(enName, uid) {
+    const safeText = enName.replace(/'/g, "\\'");
+    return `<button type="button" class="tts-btn" data-tts-id="${uid}" onclick="event.stopPropagation(); speakEnglish('${safeText}', '${uid}')">🔊 발음 듣기</button>`;
+  }
+
+  // 부위별 3D 입체 셰이딩 SVG 생성기
   function render3DMuscleSVG(muscle) {
     const zoneCoords = {
-      shoulder: { cx: 148, cy: 58, rx: 16, ry: 18, ox: 136, oy: 46, ix: 158, iy: 74, label: "우측 어깨·견갑부" },
-      chest:    { cx: 122, cy: 66, rx: 22, ry: 15, ox: 102, oy: 62, ix: 146, iy: 64, label: "전면 흉곽·상완" },
-      back:     { cx: 124, cy: 84, rx: 22, ry: 26, ox: 102, oy: 94, ix: 145, iy: 66, label: "후면 흉요추·상완" },
-      arm:      { cx: 156, cy: 86, rx: 10, ry: 22, ox: 150, oy: 64, ix: 160, iy: 108, label: "상완부 (위팔)" },
-      forearm:  { cx: 164, cy: 122, rx: 8, ry: 20, ox: 158, oy: 104, ix: 168, iy: 142, label: "전완부 (아래팔)" },
-      hip:      { cx: 118, cy: 122, rx: 14, ry: 22, ox: 108, oy: 104, ix: 126, iy: 140, label: "요추·장골·소전자" },
-      glute:    { cx: 126, cy: 128, rx: 18, ry: 18, ox: 112, oy: 118, ix: 138, iy: 138, label: "후면 골반·대퇴 상부" },
-      thigh_front: { cx: 124, cy: 164, rx: 14, ry: 28, ox: 118, oy: 134, ix: 124, iy: 192, label: "전면 대퇴부" },
-      thigh_back:  { cx: 124, cy: 166, rx: 14, ry: 28, ox: 116, oy: 136, ix: 128, iy: 194, label: "후면 대퇴부 (햄스트링)" },
-      thigh_inner: { cx: 112, cy: 162, rx: 11, ry: 24, ox: 104, oy: 138, ix: 118, iy: 186, label: "내측 대퇴부 (내전근군)" },
-      calf_front:  { cx: 124, cy: 218, rx: 9, ry: 24, ox: 122, oy: 196, ix: 120, iy: 244, label: "전면 하퇴부 (정강이)" },
-      calf_back:   { cx: 126, cy: 218, rx: 11, ry: 24, ox: 124, oy: 194, ix: 124, iy: 246, label: "후면 하퇴부 (종아리)" }
+      shoulder:    { cx: 148, cy: 58,  rx: 16, ry: 18, ox: 136, oy: 46,  ix: 158, iy: 74,  label: "상지 · 어깨·견갑부" },
+      chest:       { cx: 122, cy: 66,  rx: 22, ry: 15, ox: 102, oy: 62,  ix: 146, iy: 64,  label: "상지 · 전면 흉곽·상완" },
+      back:        { cx: 124, cy: 84,  rx: 22, ry: 26, ox: 102, oy: 94,  ix: 145, iy: 66,  label: "상지 · 후면 흉요추·상완" },
+      arm:         { cx: 156, cy: 86,  rx: 10, ry: 22, ox: 150, oy: 64,  ix: 160, iy: 108, label: "상지 · 상완부(위팔)" },
+      forearm:     { cx: 164, cy: 122, rx: 8,  ry: 20, ox: 158, oy: 104, ix: 168, iy: 142, label: "아래팔 · 전완부" },
+      hip:         { cx: 118, cy: 122, rx: 14, ry: 22, ox: 108, oy: 104, ix: 126, iy: 140, label: "하지 · 요추·장골·소전자" },
+      glute:       { cx: 126, cy: 128, rx: 18, ry: 18, ox: 112, oy: 118, ix: 138, iy: 138, label: "하지 · 후면 골반·대퇴 상부" },
+      thigh_front: { cx: 124, cy: 164, rx: 14, ry: 28, ox: 118, oy: 134, ix: 124, iy: 192, label: "하지 · 전면 대퇴부" },
+      thigh_back:  { cx: 124, cy: 166, rx: 14, ry: 28, ox: 116, oy: 136, ix: 128, iy: 194, label: "하지 · 후면 대퇴부" },
+      thigh_inner: { cx: 112, cy: 162, rx: 11, ry: 24, ox: 104, oy: 138, ix: 118, iy: 186, label: "하지 · 내측 대퇴부" },
+      calf_front:  { cx: 124, cy: 218, rx: 9,  ry: 24, ox: 122, oy: 196, ix: 120, iy: 244, label: "무릎아래 · 전면 하퇴부" },
+      calf_back:   { cx: 126, cy: 218, rx: 11, ry: 24, ox: 124, oy: 194, ix: 124, iy: 246, label: "무릎아래 · 후면 하퇴부" }
     };
     const z = zoneCoords[muscle.zone] || zoneCoords.shoulder;
     const uid = muscle.id + "_" + Math.random().toString(36).slice(2, 6);
@@ -402,7 +813,7 @@
     return `
       <div class="viewer-3d">
         <span class="viewer-3d-label">3D 해부 도해 · ${z.label}</span>
-        <svg width="220" height="255" viewBox="0 0 220 265" aria-label="${muscle.koName} 3D 위치 도해">
+        <svg width="220" height="250" viewBox="0 0 220 265" aria-label="${muscle.koName} 3D 위치 도해">
           <defs>
             <radialGradient id="bodyGrad_${uid}" cx="40%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#64748b"/>
@@ -422,30 +833,18 @@
               </feMerge>
             </filter>
           </defs>
-
-          <!-- 3D 입체 인체 실루엣 -->
           <g fill="url(#bodyGrad_${uid})" stroke="#475569" stroke-width="1">
-            <!-- 머리 & 목 -->
             <ellipse cx="100" cy="24" rx="14" ry="17"/>
             <rect x="93" y="39" width="14" height="11" rx="4"/>
-            <!-- 몸통 -->
             <path d="M68,52 Q100,46 132,52 L126,118 Q100,126 74,118 Z"/>
-            <!-- 좌우 상완 & 전완 -->
             <path d="M68,54 L52,98 L42,144 L52,147 L64,102 L75,66 Z"/>
             <path d="M132,54 L148,98 L158,144 L148,147 L136,102 L125,66 Z"/>
-            <!-- 골반 & 좌우 하지 -->
             <path d="M74,118 L68,188 L72,248 L86,248 L88,188 L98,132 L102,132 L112,188 L114,248 L128,248 L132,188 L126,118 Z"/>
           </g>
-
-          <!-- 중심선 및 관절 가이드 -->
           <line x1="100" y1="48" x2="100" y2="125" stroke="#475569" stroke-dasharray="3 3" stroke-width="1"/>
-
-          <!-- 타겟 근육 3D 하이라이트 -->
           <ellipse cx="${z.cx}" cy="${z.cy}" rx="${z.rx}" ry="${z.ry}"
                    fill="url(#muscleGlow_${uid})" filter="url(#glow_${uid})" opacity="0.92"/>
-          <!-- 근섬유 결 표현 -->
           <line x1="${z.ox}" y1="${z.oy}" x2="${z.ix}" y2="${z.iy}" stroke="#fecaca" stroke-width="1.5" stroke-dasharray="2 2"/>
-          <!-- 기시점(파랑) & 정지점(노랑) 마커 -->
           <circle cx="${z.ox}" cy="${z.oy}" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
           <circle cx="${z.ix}" cy="${z.iy}" r="4.5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
         </svg>
@@ -458,14 +857,16 @@
     `;
   }
 
-  // 앱 상태 관리
-  const STORAGE_KEY = "anatomy_wrong_ids_v1";
+  const STORAGE_KEY = "anatomy_wrong_ids_v2";
   let state = {
     tab: "study",
-    regionFilter: "all",
+    areaFilter: "all",
     searchQuery: "",
+    viewAllCompact: false, // 한 번에 보기 토글
     wrongIds: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
     // 퀴즈 상태
+    quizArea: "all",
+    quizCount: 10,
     quizPool: [],
     quizIndex: 0,
     quizScore: 0,
@@ -473,8 +874,9 @@
     selectedOption: null,
     currentQuestion: null,
     isWrongReviewMode: false,
+    showQuizOverview: false,
     // 3D 연습장 상태
-    flashRegion: "all",
+    flashArea: "all",
     flashIndex: 0,
     revealedFields: {}
   };
@@ -494,7 +896,12 @@
     }
   }
 
+  function updateHeaderCount() {
+    document.getElementById("header-count").textContent = `총 ${MUSCLES.length}종`;
+  }
+
   function switchTab(tab) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     state.tab = tab;
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
@@ -506,55 +913,95 @@
     }
   }
 
-  // 1. 근육 학습 탭
+  function getAreaBadge(areaKey) {
+    const info = AREAS[areaKey] || AREAS.all;
+    return `<span class="area-tag ${info.badgeClass}">${info.label}</span>`;
+  }
+
+  // 1. 근육 학습 탭 (구역 필터 + 한 번에 보기)
+  function renderAreaFilterButtons(currentArea, handlerName) {
+    return Object.entries(AREAS).map(([key, info]) => {
+      const cnt = key === "all" ? MUSCLES.length : MUSCLES.filter(m => m.area === key).length;
+      return `<button type="button" class="filter-btn ${currentArea === key ? 'active' : ''}" onclick="${handlerName}('${key}')">${info.label} (${cnt})</button>`;
+    }).join("");
+  }
+
   function renderStudy() {
     const filtered = MUSCLES.filter(m => {
-      const matchRegion = state.regionFilter === "all" || m.region === state.regionFilter;
+      const matchArea = state.areaFilter === "all" || m.area === state.areaFilter;
       const q = state.searchQuery.trim().toLowerCase();
       const matchQuery = !q ||
         m.koName.toLowerCase().includes(q) ||
         m.enName.toLowerCase().includes(q) ||
         m.innervation.toLowerCase().includes(q) ||
-        m.action.toLowerCase().includes(q);
-      return matchRegion && matchQuery;
+        m.action.toLowerCase().includes(q) ||
+        m.origin.toLowerCase().includes(q) ||
+        m.insertion.toLowerCase().includes(q);
+      return matchArea && matchQuery;
     });
 
     return `
       <div class="filter-bar">
-        <button class="filter-btn ${state.regionFilter === 'all' ? 'active' : ''}" onclick="setRegionFilter('all')">전체 (${MUSCLES.length})</button>
-        <button class="filter-btn ${state.regionFilter === 'upper' ? 'active' : ''}" onclick="setRegionFilter('upper')">상지 (11)</button>
-        <button class="filter-btn ${state.regionFilter === 'lower' ? 'active' : ''}" onclick="setRegionFilter('lower')">하지 (18)</button>
+        ${renderAreaFilterButtons(state.areaFilter, "setStudyArea")}
       </div>
-      <input type="text" class="search-input" placeholder="근육명, 영어명, 신경(예: 요골신경), 작용 검색..."
-             value="${state.searchQuery}" oninput="setSearchQuery(this.value)" />
+      <div class="toolbar-row">
+        <input type="text" class="search-input" style="margin-bottom:0;"
+               placeholder="근육명, 영어명, 신경, 작용, 기시·정지 검색..."
+               value="${state.searchQuery}" oninput="setSearchQuery(this.value)" />
+        <button type="button" class="secondary-btn ${state.viewAllCompact ? 'active' : ''}"
+                style="padding:11px 13px; white-space:nowrap;" onclick="toggleViewAllCompact()">
+          ${state.viewAllCompact ? "상세 카드로 보기" : "한 번에 보기"}
+        </button>
+      </div>
 
       ${filtered.length === 0 ? `<div class="empty-state">검색 조건에 맞는 근육이 없습니다.</div>` : ""}
 
-      ${filtered.map(m => `
-        <article class="card">
-          <div class="card-header">
-            <div>
-              <div class="muscle-title">${m.koName}</div>
-              <div class="muscle-en">${m.enName}</div>
+      ${state.viewAllCompact
+        ? filtered.map((m, idx) => `
+            <div class="compact-item">
+              <div class="compact-top">
+                <div>
+                  <strong>${idx + 1}. ${m.koName}</strong>
+                  <span style="color:var(--primary); font-size:0.86rem; font-weight:600; margin-left:4px;">${m.enName}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  ${renderSpeakBtn(m.enName, "c_" + m.id)}
+                  ${getAreaBadge(m.area)}
+                </div>
+              </div>
+              <div class="compact-meta"><strong>기시:</strong> ${m.origin}</div>
+              <div class="compact-meta"><strong>정지:</strong> ${m.insertion}</div>
+              <div class="compact-meta"><strong>신경:</strong> ${m.innervation}</div>
+              <div class="compact-meta"><strong>작용:</strong> ${m.action}</div>
             </div>
-            <span class="region-tag ${m.region === 'upper' ? 'region-upper' : 'region-lower'}">
-              ${m.region === 'upper' ? '상지' : '하지'}
-            </span>
-          </div>
-          ${render3DMuscleSVG(m)}
-          <div class="detail-grid">
-            <div class="detail-row"><div class="detail-label">기시 (Origin)</div><div class="detail-value">${m.origin}</div></div>
-            <div class="detail-row"><div class="detail-label">정지 (Insertion)</div><div class="detail-value">${m.insertion}</div></div>
-            <div class="detail-row"><div class="detail-label">신경지배 (Innervation)</div><div class="detail-value">${m.innervation}</div></div>
-            <div class="detail-row"><div class="detail-label">주요 작용 (Action)</div><div class="detail-value">${m.action}</div></div>
-          </div>
-        </article>
-      `).join("")}
+          `).join("")
+        : filtered.map(m => `
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <div class="muscle-title">${m.koName}</div>
+                  <div class="en-row">
+                    <span class="muscle-en">${m.enName}</span>
+                    ${renderSpeakBtn(m.enName, "s_" + m.id)}
+                  </div>
+                </div>
+                ${getAreaBadge(m.area)}
+              </div>
+              ${render3DMuscleSVG(m)}
+              <div class="detail-grid">
+                <div class="detail-row"><span class="detail-label">기시 (Origin)</span><span class="detail-value">${m.origin}</span></div>
+                <div class="detail-row"><span class="detail-label">정지 (Insertion)</span><span class="detail-value">${m.insertion}</span></div>
+                <div class="detail-row"><span class="detail-label">신경지배 (Innervation)</span><span class="detail-value">${m.innervation}</span></div>
+                <div class="detail-row"><span class="detail-label">주요 작용 (Action)</span><span class="detail-value">${m.action}</span></div>
+              </div>
+            </article>
+          `).join("")
+      }
     `;
   }
 
-  function setRegionFilter(region) {
-    state.regionFilter = region;
+  function setStudyArea(area) {
+    state.areaFilter = area;
     render();
   }
 
@@ -563,22 +1010,38 @@
     render();
   }
 
-  // 2. 실전 퀴즈 로직
+  function toggleViewAllCompact() {
+    state.viewAllCompact = !state.viewAllCompact;
+    render();
+  }
+
+  // 2. 구역별 퀴즈 + 한 번에 보기
   function shuffle(arr) {
     return [...arr].sort(() => Math.random() - 0.5);
   }
 
+  function setQuizArea(area) {
+    state.quizArea = area;
+    startQuiz(false);
+  }
+
+  function toggleQuizOverview() {
+    state.showQuizOverview = !state.showQuizOverview;
+    render();
+  }
+
   function startQuiz(wrongOnly = false) {
     state.isWrongReviewMode = wrongOnly;
-    const source = wrongOnly
+    const baseSource = wrongOnly
       ? MUSCLES.filter(m => state.wrongIds.includes(m.id))
-      : MUSCLES;
+      : (state.quizArea === "all" ? MUSCLES : MUSCLES.filter(m => m.area === state.quizArea));
 
-    state.quizPool = shuffle(source).slice(0, wrongOnly ? source.length : 10);
+    state.quizPool = shuffle(baseSource).slice(0, wrongOnly ? baseSource.length : Math.min(state.quizCount, baseSource.length));
     state.quizIndex = 0;
     state.quizScore = 0;
     state.quizAnswered = false;
     state.selectedOption = null;
+    state.showQuizOverview = false;
     if (state.quizPool.length > 0) {
       buildQuestion();
     }
@@ -601,13 +1064,11 @@
       .slice(0, 3)
       .map(m => m[qType]);
 
-    const options = shuffle([target[qType], ...distractors]);
-
     state.currentQuestion = {
       muscle: target,
       qTypeLabel: labels[qType],
       correctAnswer: target[qType],
-      options
+      options: shuffle([target[qType], ...distractors])
     };
     state.quizAnswered = false;
     state.selectedOption = null;
@@ -619,12 +1080,10 @@
     state.selectedOption = idx;
 
     const q = state.currentQuestion;
-    const chosen = q.options[idx];
-    const isCorrect = chosen === q.correctAnswer;
+    const isCorrect = q.options[idx] === q.correctAnswer;
 
     if (isCorrect) {
       state.quizScore++;
-      // 오답 복습 모드에서 맞히면 오답노트에서 자동 해제
       if (state.isWrongReviewMode) {
         state.wrongIds = state.wrongIds.filter(id => id !== q.muscle.id);
         saveWrongIds();
@@ -647,36 +1106,74 @@
   }
 
   function renderQuiz() {
+    const areaSelector = `
+      <div class="filter-bar">
+        ${renderAreaFilterButtons(state.quizArea, "setQuizArea")}
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
+          선택 구역: <strong>${AREAS[state.quizArea].label}</strong>
+        </span>
+        <button type="button" class="secondary-btn ${state.showQuizOverview ? 'active' : ''}" onclick="toggleQuizOverview()">
+          ${state.showQuizOverview ? "퀴즈 풀이 화면으로" : "출제 범위 한 번에 보기"}
+        </button>
+      </div>
+    `;
+
+    if (state.showQuizOverview) {
+      const list = state.quizArea === "all" ? MUSCLES : MUSCLES.filter(m => m.area === state.quizArea);
+      return `
+        ${areaSelector}
+        <div class="card">
+          <h3 style="margin-bottom:10px; font-size:1.05rem;">${AREAS[state.quizArea].label} 퀴즈 출제 범위 요약 (${list.length}종)</h3>
+          ${list.map((m, i) => `
+            <div class="compact-item" style="margin-bottom:8px;">
+              <div class="compact-top">
+                <strong>${i + 1}. ${m.koName} (${m.enName})</strong>
+                ${getAreaBadge(m.area)}
+              </div>
+              <div class="compact-meta"><strong>신경:</strong> ${m.innervation}</div>
+              <div class="compact-meta"><strong>작용:</strong> ${m.action}</div>
+            </div>
+          `).join("")}
+          <button type="button" class="primary-btn" onclick="startQuiz(false)">이 구역으로 퀴즈 시작</button>
+        </div>
+      `;
+    }
+
     if (state.quizPool.length === 0) {
       return `
+        ${areaSelector}
         <div class="card empty-state">
-          <p style="font-size:1.1rem; font-weight:700; margin-bottom:8px;">풀 수 있는 문제가 없습니다.</p>
-          <button class="primary-btn" onclick="startQuiz(false)">전체 퀴즈 시작하기</button>
+          <p style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">선택한 조건에 해당하는 문제가 없습니다.</p>
+          <button type="button" class="primary-btn" onclick="setQuizArea('all')">전체 구역 퀴즈 시작</button>
         </div>
       `;
     }
 
     if (state.quizIndex >= state.quizPool.length) {
       return `
-        <div class="card" style="text-align:center; padding:32px 20px;">
-          <div style="font-size:2.5rem; margin-bottom:8px;">🎯</div>
-          <h2 style="margin-bottom:8px;">${state.isWrongReviewMode ? '오답 집중 복습 완료!' : '퀴즈 완료!'}</h2>
-          <p style="font-size:1.2rem; font-weight:700; color:var(--primary); margin-bottom:16px;">
+        ${areaSelector}
+        <div class="card" style="text-align:center; padding:30px 20px;">
+          <div style="font-size:2.4rem; margin-bottom:8px;">🎯</div>
+          <h2 style="margin-bottom:8px;">${state.isWrongReviewMode ? '오답 집중 복습 완료!' : AREAS[state.quizArea].label + ' 퀴즈 완료!'}</h2>
+          <p style="font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:14px;">
             점수: ${state.quizScore} / ${state.quizPool.length}
           </p>
-          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">
             틀린 근육은 자동으로 오답노트에 저장되었습니다.
           </p>
-          <button class="primary-btn" onclick="startQuiz(false)">새 퀴즈 10문제 풀기</button>
-          ${state.wrongIds.length > 0 ? `<button class="secondary-btn" style="width:100%; margin-top:10px; padding:12px;" onclick="switchTab('wrong')">오답노트 확인 (${state.wrongIds.length}개)</button>` : ""}
+          <button type="button" class="primary-btn" onclick="startQuiz(false)">이 구역 새 퀴즈 풀기</button>
+          ${state.wrongIds.length > 0 ? `<button type="button" class="secondary-btn" style="width:100%; margin-top:10px; padding:12px;" onclick="switchTab('wrong')">오답노트 확인 (${state.wrongIds.length}개)</button>` : ""}
         </div>
       `;
     }
 
     const q = state.currentQuestion;
     return `
+      ${areaSelector}
       <div class="quiz-progress">
-        <span>${state.isWrongReviewMode ? '📌 오답 복습 모드' : '✍️ 건운사 실전 퀴즈'}</span>
+        <span>${state.isWrongReviewMode ? '📌 오답 복습 모드' : '✍️ ' + AREAS[state.quizArea].label + ' 구역 퀴즈'}</span>
         <span>${state.quizIndex + 1} / ${state.quizPool.length} (정답 ${state.quizScore})</span>
       </div>
       <div class="card">
@@ -690,14 +1187,14 @@
             if (opt === q.correctAnswer) cls += " correct";
             else if (idx === state.selectedOption) cls += " wrong";
           }
-          return `<button class="${cls}" ${state.quizAnswered ? "disabled" : ""} onclick="selectAnswer(${idx})">${idx + 1}. ${opt}</button>`;
+          return `<button type="button" class="${cls}" ${state.quizAnswered ? "disabled" : ""} onclick="selectAnswer(${idx})">${idx + 1}. ${opt}</button>`;
         }).join("")}
 
         ${state.quizAnswered ? `
           <div class="detail-row" style="margin-top:12px; background:#f1f5f9;">
-            <strong>해설 요약:</strong> ${q.muscle.koName}(${q.muscle.enName}) · 신경: ${q.muscle.innervation} · 작용: ${q.muscle.action}
+            <strong>해설 요약:</strong> ${q.muscle.koName} (${q.muscle.enName}) · 신경: ${q.muscle.innervation} · 작용: ${q.muscle.action}
           </div>
-          <button class="primary-btn" onclick="nextQuestion()">
+          <button type="button" class="primary-btn" onclick="nextQuestion()">
             ${state.quizIndex + 1 < state.quizPool.length ? "다음 문제 →" : "결과 보기"}
           </button>
         ` : ""}
@@ -725,8 +1222,8 @@
         <div class="card empty-state">
           <div style="font-size:2.2rem; margin-bottom:10px;">✨</div>
           <p style="font-weight:700; font-size:1.05rem; color:var(--text);">저장된 오답이 없습니다!</p>
-          <p style="font-size:0.9rem; margin-top:6px;">실전 퀴즈에서 틀린 근육이 이곳에 자동으로 모입니다.</p>
-          <button class="primary-btn" style="margin-top:18px;" onclick="switchTab('quiz')">퀴즈 풀러 가기</button>
+          <p style="font-size:0.9rem; margin-top:6px;">구역 퀴즈에서 틀린 근육이 이곳에 자동으로 모입니다.</p>
+          <button type="button" class="primary-btn" style="margin-top:18px;" onclick="switchTab('quiz')">퀴즈 풀러 가기</button>
         </div>
       `;
     }
@@ -737,7 +1234,7 @@
           <div style="font-weight:800;">오답 집중 관리 (${wrongMuscles.length}개)</div>
           <div style="font-size:0.82rem; color:var(--text-muted);">오답 퀴즈에서 맞히면 목록에서 자동 해제됩니다.</div>
         </div>
-        <button class="primary-btn" style="width:auto; margin:0; padding:10px 14px; font-size:0.88rem;"
+        <button type="button" class="primary-btn" style="width:auto; margin:0; padding:10px 14px; font-size:0.88rem;"
                 onclick="state.tab='quiz'; startQuiz(true);">오답만 다시 풀기</button>
       </div>
 
@@ -746,33 +1243,39 @@
           <div class="card-header">
             <div>
               <div class="muscle-title">${m.koName}</div>
-              <div class="muscle-en">${m.enName}</div>
+              <div class="en-row">
+                <span class="muscle-en">${m.enName}</span>
+                ${renderSpeakBtn(m.enName, "w_" + m.id)}
+              </div>
             </div>
-            <button class="secondary-btn" onclick="removeWrongItem('${m.id}')">암기 완료 ✓</button>
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${getAreaBadge(m.area)}
+              <button type="button" class="secondary-btn" onclick="removeWrongItem('${m.id}')">암기 완료 ✓</button>
+            </div>
           </div>
           ${render3DMuscleSVG(m)}
           <div class="detail-grid">
-            <div class="detail-row"><div class="detail-label">기시</div><div class="detail-value">${m.origin}</div></div>
-            <div class="detail-row"><div class="detail-label">정지</div><div class="detail-value">${m.insertion}</div></div>
-            <div class="detail-row"><div class="detail-label">신경지배</div><div class="detail-value">${m.innervation}</div></div>
-            <div class="detail-row"><div class="detail-label">작용</div><div class="detail-value">${m.action}</div></div>
+            <div class="detail-row"><span class="detail-label">기시</span><span class="detail-value">${m.origin}</span></div>
+            <div class="detail-row"><span class="detail-label">정지</span><span class="detail-value">${m.insertion}</span></div>
+            <div class="detail-row"><span class="detail-label">신경지배</span><span class="detail-value">${m.innervation}</span></div>
+            <div class="detail-row"><span class="detail-label">작용</span><span class="detail-value">${m.action}</span></div>
           </div>
         </div>
       `).join("")}
 
-      <button class="secondary-btn" style="width:100%; padding:12px; color:var(--accent);" onclick="clearAllWrong()">오답노트 전체 비우기</button>
+      <button type="button" class="secondary-btn" style="width:100%; padding:12px; color:var(--accent);" onclick="clearAllWrong()">오답노트 전체 비우기</button>
     `;
   }
 
-  // 4. 3D 단어 연습장 (항목별 탭하여 정답 확인)
+  // 4. 3D 단어 연습장
   function getFlashList() {
-    return state.flashRegion === "all"
+    return state.flashArea === "all"
       ? MUSCLES
-      : MUSCLES.filter(m => m.region === state.flashRegion);
+      : MUSCLES.filter(m => m.area === state.flashArea);
   }
 
-  function setFlashRegion(region) {
-    state.flashRegion = region;
+  function setFlashArea(area) {
+    state.flashArea = area;
     state.flashIndex = 0;
     state.revealedFields = {};
     render();
@@ -784,16 +1287,14 @@
   }
 
   function toggleRevealAll() {
-    const allOpen = ["enName", "origin", "insertion", "innervation", "action"].every(k => state.revealedFields[k]);
-    if (allOpen) {
-      state.revealedFields = {};
-    } else {
-      state.revealedFields = { enName: true, origin: true, insertion: true, innervation: true, action: true };
-    }
+    const keys = ["enName", "origin", "insertion", "innervation", "action"];
+    const allOpen = keys.every(k => state.revealedFields[k]);
+    state.revealedFields = allOpen ? {} : { enName: true, origin: true, insertion: true, innervation: true, action: true };
     render();
   }
 
   function moveFlash(step) {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     const list = getFlashList();
     state.flashIndex = (state.flashIndex + step + list.length) % list.length;
     state.revealedFields = {};
@@ -813,9 +1314,7 @@
 
     return `
       <div class="filter-bar">
-        <button class="filter-btn ${state.flashRegion === 'all' ? 'active' : ''}" onclick="setFlashRegion('all')">전체</button>
-        <button class="filter-btn ${state.flashRegion === 'upper' ? 'active' : ''}" onclick="setFlashRegion('upper')">상지</button>
-        <button class="filter-btn ${state.flashRegion === 'lower' ? 'active' : ''}" onclick="setFlashRegion('lower')">하지</button>
+        ${renderAreaFilterButtons(state.flashArea, "setFlashArea")}
       </div>
 
       <div class="card">
@@ -823,16 +1322,18 @@
           <span style="font-size:0.85rem; font-weight:700; color:var(--text-muted);">
             카드 ${state.flashIndex + 1} / ${list.length}
           </span>
-          <button class="secondary-btn" onclick="toggleRevealAll()">전체 열기/닫기</button>
+          <button type="button" class="secondary-btn" onclick="toggleRevealAll()">전체 열기/닫기</button>
         </div>
 
-        <!-- 항상 상단에 3D 근육 사진(도해) 표시 -->
         ${render3DMuscleSVG(m)}
 
-        <div style="text-align:center; margin: 14px 0 18px;">
-          <span class="region-tag ${m.region === 'upper' ? 'region-upper' : 'region-lower'}">${m.region === 'upper' ? '상지' : '하지'}</span>
-          <h2 style="font-size:1.55rem; font-weight:800; margin-top:6px;">${m.koName}</h2>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">아래 항목을 하나씩 터치해 정답을 확인하세요</p>
+        <div style="text-align:center; margin: 12px 0 16px;">
+          ${getAreaBadge(m.area)}
+          <h2 style="font-size:1.5rem; font-weight:800; margin-top:6px;">${m.koName}</h2>
+          <div style="display:flex; justify-content:center; margin-top:6px;">
+            ${renderSpeakBtn(m.enName, "f_" + m.id)}
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">아래 항목을 하나씩 터치해 정답을 확인하세요</p>
         </div>
 
         ${items.map(item => {
@@ -849,8 +1350,8 @@
         }).join("")}
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;">
-          <button class="secondary-btn" style="padding:13px;" onclick="moveFlash(-1)">← 이전 근육</button>
-          <button class="primary-btn" style="margin:0; padding:13px;" onclick="moveFlash(1)">다음 근육 →</button>
+          <button type="button" class="secondary-btn" style="padding:13px;" onclick="moveFlash(-1)">← 이전 근육</button>
+          <button type="button" class="primary-btn" style="margin:0; padding:13px;" onclick="moveFlash(1)">다음 근육 →</button>
         </div>
       </div>
     `;
@@ -862,9 +1363,10 @@
     else if (state.tab === "quiz") app.innerHTML = renderQuiz();
     else if (state.tab === "wrong") app.innerHTML = renderWrongNotes();
     else if (state.tab === "flash") app.innerHTML = renderFlashcards();
+    updateSpeakButtons();
   }
 
-  // 초기 실행
+  updateHeaderCount();
   updateWrongBadge();
   render();
 </script>
