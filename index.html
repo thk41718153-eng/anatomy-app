@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>근기능해부학 마스터 통합본 - 건운사 대비</title>
+  <title>근기능해부학 마스터 v3.0 - 건운사 대비</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -59,7 +59,7 @@
     .filter-bar {
       display: flex;
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
     .filter-btn {
@@ -78,6 +78,23 @@
       color: #fff;
       border-color: var(--primary);
     }
+    .mode-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
     .toolbar-row {
       display: flex;
       gap: 8px;
@@ -411,6 +428,13 @@
     forearm: { label: "아래팔", badgeClass: "area-forearm" },
     lower: { label: "하지", badgeClass: "area-lower" },
     below_knee: { label: "무릎아래", badgeClass: "area-below_knee" }
+  };
+
+  // 문제 주제 모음 정의
+  const QUIZ_CATEGORIES = {
+    all: { label: "전체 모음", fields: ["origin", "insertion", "innervation", "action", "enName"] },
+    oi: { label: "기시·정지 모음", fields: ["origin", "insertion"] },
+    na: { label: "신경·작용 모음", fields: ["innervation", "action"] }
   };
 
   const MUSCLES = [
@@ -943,6 +967,16 @@
     }
   ];
 
+  // 상지 그룹(상지+아래팔) vs 하지 그룹(하지+무릎아래) 판별
+  function isUpperGroup(area) {
+    return area === "upper" || area === "forearm";
+  }
+
+  function getSameGroupMuscles(muscle) {
+    const upper = isUpperGroup(muscle.area);
+    return MUSCLES.filter(m => isUpperGroup(m.area) === upper);
+  }
+
   // 영어 발음 듣기 (Web Speech API)
   let currentSpeakingId = null;
   function speakEnglish(text, btnId) {
@@ -1055,7 +1089,8 @@
     viewAllCompact: false,
     wrongIds: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
     quizArea: "all",
-    quizCount: 10,
+    quizCategory: "all", // all: 전체 모음, oi: 기시·정지 모음, na: 신경·작용 모음
+    quizCount: 20,
     quizPool: [],
     quizIndex: 0,
     quizScore: 0,
@@ -1202,12 +1237,18 @@
     render();
   }
 
+  // 2. 구역 + 주제 모음 퀴즈 (기본 20문제, 상지/하지 지문 분리)
   function shuffle(arr) {
     return [...arr].sort(() => Math.random() - 0.5);
   }
 
   function setQuizArea(area) {
     state.quizArea = area;
+    startQuiz(false);
+  }
+
+  function setQuizCategory(cat) {
+    state.quizCategory = cat;
     startQuiz(false);
   }
 
@@ -1222,7 +1263,14 @@
       ? MUSCLES.filter(m => state.wrongIds.includes(m.id))
       : (state.quizArea === "all" ? MUSCLES : MUSCLES.filter(m => m.area === state.quizArea));
 
-    state.quizPool = shuffle(baseSource).slice(0, wrongOnly ? baseSource.length : Math.min(state.quizCount, baseSource.length));
+    const targetCount = wrongOnly ? baseSource.length : Math.min(state.quizCount, baseSource.length);
+    const shuffled = shuffle(baseSource);
+    const pool = [];
+    while (pool.length < targetCount && shuffled.length > 0) {
+      pool.push(shuffled[pool.length % shuffled.length]);
+    }
+
+    state.quizPool = pool;
     state.quizIndex = 0;
     state.quizScore = 0;
     state.quizAnswered = false;
@@ -1236,25 +1284,43 @@
 
   function buildQuestion() {
     const target = state.quizPool[state.quizIndex];
-    const types = ["innervation", "action", "origin", "insertion", "enName"];
-    const qType = types[Math.floor(Math.random() * types.length)];
+    const allowedFields = QUIZ_CATEGORIES[state.quizCategory]?.fields || QUIZ_CATEGORIES.all.fields;
+    const qType = allowedFields[Math.floor(Math.random() * allowedFields.length)];
+
     const labels = {
-      innervation: "신경지배",
-      action: "주요 작용",
       origin: "기시점(Origin)",
       insertion: "정지점(Insertion)",
+      innervation: "신경지배",
+      action: "주요 작용",
       enName: "영어 명칭"
     };
 
-    const distractors = shuffle(MUSCLES.filter(m => m.id !== target.id && m[qType] !== target[qType]))
-      .slice(0, 3)
-      .map(m => m[qType]);
+    // 같은 대분류(상지+아래팔 / 하지+무릎아래) 근육 중에서만 오답 지문을 뽑아 변별력 확보
+    const sameGroup = getSameGroupMuscles(target);
+    let distractors = shuffle(
+      sameGroup.filter(m => m.id !== target.id && m[qType] !== target[qType])
+    ).map(m => m[qType]);
+
+    // 중복 지문 제거
+    distractors = [...new Set(distractors)].slice(0, 3);
+
+    // 만약 같은 그룹 내 고유 지문이 3개 미만인 경우에만 전체에서 보충
+    if (distractors.length < 3) {
+      const extra = shuffle(
+        MUSCLES.filter(m => m.id !== target.id && m[qType] !== target[qType] && !distractors.includes(m[qType]))
+      ).map(m => m[qType]);
+      for (const item of extra) {
+        if (distractors.length >= 3) break;
+        distractors.push(item);
+      }
+    }
 
     state.currentQuestion = {
       muscle: target,
       qTypeLabel: labels[qType],
       correctAnswer: target[qType],
-      options: shuffle([target[qType], ...distractors])
+      options: shuffle([target[qType], ...distractors]),
+      groupLabel: isUpperGroup(target.area) ? "상지·아래팔 지문 묶음" : "하지·무릎아래 지문 묶음"
     };
     state.quizAnswered = false;
     state.selectedOption = null;
@@ -1296,12 +1362,19 @@
       <div class="filter-bar">
         ${renderAreaFilterButtons(state.quizArea, "setQuizArea")}
       </div>
+      <div class="filter-bar">
+        ${Object.entries(QUIZ_CATEGORIES).map(([key, info]) => `
+          <button type="button" class="mode-btn ${state.quizCategory === key ? 'active' : ''}" onclick="setQuizCategory('${key}')">
+            ${info.label}
+          </button>
+        `).join("")}
+      </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
-          선택 구역: <strong>${AREAS[state.quizArea].label}</strong>
+        <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">
+          <strong>${AREAS[state.quizArea].label}</strong> · <strong>${QUIZ_CATEGORIES[state.quizCategory].label}</strong> (기본 20문항)
         </span>
         <button type="button" class="secondary-btn ${state.showQuizOverview ? 'active' : ''}" onclick="toggleQuizOverview()">
-          ${state.showQuizOverview ? "퀴즈 풀이 화면으로" : "출제 범위 한 번에 보기"}
+          ${state.showQuizOverview ? "퀴즈 풀이 화면으로" : "한 번에 보기"}
         </button>
       </div>
     `;
@@ -1311,18 +1384,20 @@
       return `
         ${areaSelector}
         <div class="card">
-          <h3 style="margin-bottom:10px; font-size:1.05rem;">${AREAS[state.quizArea].label} 퀴즈 출제 범위 요약 (${list.length}종)</h3>
+          <h3 style="margin-bottom:10px; font-size:1.05rem;">${AREAS[state.quizArea].label} · ${QUIZ_CATEGORIES[state.quizCategory].label} 한 번에 보기 (${list.length}종)</h3>
           ${list.map((m, i) => `
             <div class="compact-item" style="margin-bottom:8px;">
               <div class="compact-top">
                 <strong>${i + 1}. ${m.koName} (${m.enName})</strong>
                 ${getAreaBadge(m.area)}
               </div>
+              <div class="compact-meta"><strong>기시:</strong> ${m.origin}</div>
+              <div class="compact-meta"><strong>정지:</strong> ${m.insertion}</div>
               <div class="compact-meta"><strong>신경:</strong> ${m.innervation}</div>
               <div class="compact-meta"><strong>작용:</strong> ${m.action}</div>
             </div>
           `).join("")}
-          <button type="button" class="primary-btn" onclick="startQuiz(false)">이 구역으로 퀴즈 시작</button>
+          <button type="button" class="primary-btn" onclick="startQuiz(false)">이 조건으로 20문제 퀴즈 시작</button>
         </div>
       `;
     }
@@ -1342,14 +1417,14 @@
         ${areaSelector}
         <div class="card" style="text-align:center; padding:30px 20px;">
           <div style="font-size:2.4rem; margin-bottom:8px;">🎯</div>
-          <h2 style="margin-bottom:8px;">${state.isWrongReviewMode ? '오답 집중 복습 완료!' : AREAS[state.quizArea].label + ' 퀴즈 완료!'}</h2>
+          <h2 style="margin-bottom:8px;">${state.isWrongReviewMode ? '오답 집중 복습 완료!' : AREAS[state.quizArea].label + ' · ' + QUIZ_CATEGORIES[state.quizCategory].label + ' 완료!'}</h2>
           <p style="font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:14px;">
             점수: ${state.quizScore} / ${state.quizPool.length}
           </p>
           <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">
             틀린 근육은 자동으로 오답노트에 저장되었습니다.
           </p>
-          <button type="button" class="primary-btn" onclick="startQuiz(false)">이 구역 새 퀴즈 풀기</button>
+          <button type="button" class="primary-btn" onclick="startQuiz(false)">새 퀴즈 다시 풀기</button>
           ${state.wrongIds.length > 0 ? `<button type="button" class="secondary-btn" style="width:100%; margin-top:10px; padding:12px;" onclick="switchTab('wrong')">오답노트 확인 (${state.wrongIds.length}개)</button>` : ""}
         </div>
       `;
@@ -1359,7 +1434,7 @@
     return `
       ${areaSelector}
       <div class="quiz-progress">
-        <span>${state.isWrongReviewMode ? '📌 오답 복습 모드' : '✍️ ' + AREAS[state.quizArea].label + ' 구역 퀴즈'}</span>
+        <span>${state.isWrongReviewMode ? '📌 오답 복습' : '✍️ ' + q.groupLabel}</span>
         <span>${state.quizIndex + 1} / ${state.quizPool.length} (정답 ${state.quizScore})</span>
       </div>
       <div class="card">
@@ -1378,7 +1453,7 @@
 
         ${state.quizAnswered ? `
           <div class="detail-row" style="margin-top:12px; background:#f1f5f9;">
-            <strong>해설 요약:</strong> ${q.muscle.koName} (${q.muscle.enName}) · 신경: ${q.muscle.innervation} · 작용: ${q.muscle.action}
+            <strong>해설 요약:</strong> ${q.muscle.koName} (${q.muscle.enName}) · 기시: ${q.muscle.origin} · 정지: ${q.muscle.insertion} · 신경: ${q.muscle.innervation} · 작용: ${q.muscle.action}
           </div>
           <button type="button" class="primary-btn" onclick="nextQuestion()">
             ${state.quizIndex + 1 < state.quizPool.length ? "다음 문제 →" : "결과 보기"}
