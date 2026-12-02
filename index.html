@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>근기능해부학 마스터 v2.0 - 건운사 대비</title>
+  <title>근기능해부학 마스터 통합본 - 건운사 대비</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -405,7 +405,6 @@
 </nav>
 
 <script>
-  // 구역 정의: all(전체), upper(상지: 어깨·상완), forearm(아래팔: 전완), lower(하지: 고관절·대퇴), below_knee(무릎아래: 하퇴)
   const AREAS = {
     all: { label: "전체", badgeClass: "" },
     upper: { label: "상지", badgeClass: "area-upper" },
@@ -414,9 +413,8 @@
     below_knee: { label: "무릎아래", badgeClass: "area-below_knee" }
   };
 
-  // 상지 + 아래팔(손 세부근육 제외) + 하지 + 무릎아래 핵심 근육 데이터
   const MUSCLES = [
-    // 1. 상지 (어깨·상완)
+    // 1. 상지 (어깨·견갑·위팔)
     {
       id: "deltoid", area: "upper", koName: "삼각근", enName: "Deltoid",
       origin: "쇄골 외측 1/3(Lateral third of clavicle), 견봉(Acromion), 견갑극(Spine of scapula)",
@@ -472,6 +470,62 @@
       innervation: "흉배신경(가슴등신경, Thoracodorsal nerve)",
       action: "어깨 폄(Extension)·모음(Adduction)·안쪽돌림(Internal rotation)",
       zone: "back"
+    },
+    {
+      id: "trapezius", area: "upper", koName: "승모근", enName: "Trapezius",
+      origin: "후두골 외후두융기(External occipital protuberance), 항인대(Nuchal ligament), C7~T12 극돌기(Spinous processes of C7-T12)",
+      insertion: "쇄골 외측 1/3(Lateral third of clavicle), 견봉(Acromion), 견갑극(Spine of scapula)",
+      innervation: "부신경·경신경총(더부신경·목신경얼기, Accessory nerve CN XI & C3-C4)",
+      action: "상부: 견갑골 거상·상방회전 / 중부: 견갑골 내전(후인) / 하부: 견갑골 하강·상방회전",
+      zone: "back"
+    },
+    {
+      id: "teres_major", area: "upper", koName: "대원근", enName: "Teres major",
+      origin: "견갑골 하각 후면(Posterior surface of inferior angle of scapula)",
+      insertion: "상완골 소결절능(Medial lip of intertubercular sulcus / Crest of lesser tubercle of humerus)",
+      innervation: "하견갑하신경(아래견갑밑신경, Lower subscapular nerve)",
+      action: "어깨 폄(Extension)·모음(Adduction)·안쪽돌림(내회전, Internal rotation)",
+      zone: "back"
+    },
+    {
+      id: "rhomboids", area: "upper", koName: "마름근(대·소능형근)", enName: "Rhomboid major & minor",
+      origin: "소능형근: C7~T1 극돌기 / 대능형근: T2~T5 극돌기(Spinous processes of C7-T5)",
+      insertion: "견갑골 내측연(Medial border of scapula)",
+      innervation: "견갑배신경(등쪽어깨신경, Dorsal scapular nerve)",
+      action: "견갑골 내전(후인, Retraction)·하방회전(Downward rotation)",
+      zone: "back"
+    },
+    {
+      id: "levator_scapulae", area: "upper", koName: "견갑거근", enName: "Levator scapulae",
+      origin: "C1~C4 경추 횡돌기(Transverse processes of C1-C4)",
+      insertion: "견갑골 상각 및 내측연 상부(Superior angle & upper medial border of scapula)",
+      innervation: "견갑배신경·경신경총(등쪽어깨신경·목신경얼기, Dorsal scapular nerve & C3-C4)",
+      action: "견갑골 거상(Elevation)·하방회전(Downward rotation), 일측 수축 시 경추 측굴·회전",
+      zone: "shoulder"
+    },
+    {
+      id: "pectoralis_minor", area: "upper", koName: "소흉근", enName: "Pectoralis minor",
+      origin: "제3~5늑골 전면(Anterior surfaces of 3rd-5th ribs near costal cartilages)",
+      insertion: "견갑골 오구돌기(Coracoid process of scapula)",
+      innervation: "내측흉근신경(안쪽가슴신경, Medial pectoral nerve)",
+      action: "견갑골 하강·전인·하방회전(경사), 늑골 거상 보조",
+      zone: "chest"
+    },
+    {
+      id: "subclavius", area: "upper", koName: "쇄골하근", enName: "Subclavius",
+      origin: "제1늑골 및 늑연골 접합부(Junction of 1st rib and costal cartilage)",
+      insertion: "쇄골 하면 중간 1/3(Inferior surface of middle third of clavicle)",
+      innervation: "쇄골하신경(빗장밑신경, Nerve to subclavius)",
+      action: "쇄골 하강 및 흉쇄관절(Sternoclavicular joint) 안정화",
+      zone: "chest"
+    },
+    {
+      id: "serratus_anterior", area: "upper", koName: "전거근", enName: "Serratus anterior",
+      origin: "제1~8(또는 9)늑골 외측면(Lateral surfaces of 1st-8th/9th ribs)",
+      insertion: "견갑골 내측연 전면(Anterior surface of medial border of scapula)",
+      innervation: "장흉신경(긴가슴신경, Long thoracic nerve)",
+      action: "견갑골 벌림(전인, Protraction)·상방회전(Upward rotation), 견갑골 안정화",
+      zone: "chest"
     },
     {
       id: "biceps_brachii", area: "upper", koName: "상완이두근", enName: "Biceps brachii",
@@ -638,6 +692,62 @@
       zone: "glute"
     },
     {
+      id: "tensor_fasciae_latae", area: "lower", koName: "대퇴근막장근", enName: "Tensor fasciae latae",
+      origin: "전상장골극(ASIS, Anterior superior iliac spine), 장골능 전방(Anterior iliac crest)",
+      insertion: "장경인대(IT band, Iliotibial tract)",
+      innervation: "상둔신경(위둔신경, Superior gluteal nerve)",
+      action: "엉덩관절 굽힘·벌림·안쪽돌림, 장경인대 장력 유지",
+      zone: "thigh_front"
+    },
+    {
+      id: "piriformis", area: "lower", koName: "이상근(고관절 외회전근)", enName: "Piriformis",
+      origin: "천골 전면(Anterior surface of sacrum, S2-S4)",
+      insertion: "대퇴골 대결절 상연(Superior border of greater trochanter of femur)",
+      innervation: "천골신경총 가지(엉치신경얼기 가지, Nerve to piriformis S1-S2)",
+      action: "엉덩관절 가쪽돌림(외회전, External rotation), 굽힘 시 벌림 보조",
+      zone: "glute"
+    },
+    {
+      id: "gemellus_superior", area: "lower", koName: "상쌍자근(고관절 외회전근)", enName: "Superior gemellus",
+      origin: "좌골극 외측면(Outer surface of ischial spine)",
+      insertion: "대퇴골 대결절 내측면(Medial surface of greater trochanter via obturator internus tendon)",
+      innervation: "천골신경총 가지(내폐쇄근신경과 공유, Nerve to obturator internus L5-S1)",
+      action: "엉덩관절 가쪽돌림(외회전, External rotation)",
+      zone: "glute"
+    },
+    {
+      id: "obturator_internus", area: "lower", koName: "내폐쇄근(고관절 외회전근)", enName: "Obturator internus",
+      origin: "폐쇄막 내측면 및 골반벽 주변 골격(Pelvic surface of obturator membrane & surrounding bones)",
+      insertion: "대퇴골 대결절 내측면(Medial surface of greater trochanter of femur)",
+      innervation: "내폐쇄근신경(안쪽폐쇄근신경, Nerve to obturator internus L5-S1)",
+      action: "엉덩관절 가쪽돌림(외회전, External rotation)",
+      zone: "glute"
+    },
+    {
+      id: "gemellus_inferior", area: "lower", koName: "하쌍자근(고관절 외회전근)", enName: "Inferior gemellus",
+      origin: "좌골결절 상부(Upper part of ischial tuberosity)",
+      insertion: "대퇴골 대결절 내측면(Medial surface of greater trochanter via obturator internus tendon)",
+      innervation: "천골신경총 가지(대퇴방형근신경과 공유, Nerve to quadratus femoris L4-S1)",
+      action: "엉덩관절 가쪽돌림(외회전, External rotation)",
+      zone: "glute"
+    },
+    {
+      id: "obturator_externus", area: "lower", koName: "외폐쇄근(고관절 외회전근)", enName: "Obturator externus",
+      origin: "폐쇄막 외측면 및 치골·좌골지 주변(Outer surface of obturator membrane & adjacent rami)",
+      insertion: "대퇴골 전자와(Trochanteric fossa of femur)",
+      innervation: "폐쇄신경 후지(폐쇄구멍신경 뒤가지, Posterior branch of obturator nerve L3-L4)",
+      action: "엉덩관절 가쪽돌림(외회전, External rotation)",
+      zone: "thigh_inner"
+    },
+    {
+      id: "quadratus_femoris", area: "lower", koName: "대퇴방형근(고관절 외회전근)", enName: "Quadratus femoris",
+      origin: "좌골결절 외측연(Lateral border of ischial tuberosity)",
+      insertion: "대퇴골 전자간능(Quadrate tubercle on intertrochanteric crest of femur)",
+      innervation: "대퇴방형근신경(넙다리네모근신경, Nerve to quadratus femoris L4-S1)",
+      action: "엉덩관절 가쪽돌림(외회전, External rotation)",
+      zone: "glute"
+    },
+    {
       id: "rectus_femoris", area: "lower", koName: "대퇴직근", enName: "Rectus femoris",
       origin: "전하장골극(AIIS, Anterior inferior iliac spine), 관골구 상연(Supra-acetabular groove)",
       insertion: "슬개골 기저부(Base of patella) → 슬개건(Patellar ligament) → 경골조면(Tibial tuberosity)",
@@ -725,10 +835,18 @@
       action: "엉덩관절 모음(Adduction), 무릎 굽힘·안쪽돌림 보조",
       zone: "thigh_inner"
     },
-
-    // 4. 무릎아래 (하퇴)
     {
-      id: "tibialis_anterior", area: "below_knee", koName: "전경골근", enName: "Tibialis anterior",
+      id: "pectineus", area: "lower", koName: "치골근", enName: "Pectineus",
+      origin: "치골 빗면(Pecten pubis / Pectineal line of pubis)",
+      insertion: "대퇴골 소전자 하방 조선 상부(Pectineal line of femur leading to linea aspera)",
+      innervation: "대퇴신경·폐쇄신경(넙다리신경·폐쇄구멍신경, Femoral nerve & occasionally obturator nerve)",
+      action: "엉덩관절 굽힘(Hip flexion)·모음(Adduction)",
+      zone: "thigh_inner"
+    },
+
+    // 4. 무릎아래 (하퇴 - 전경골근·후경골근 각 1개씩 통합)
+    {
+      id: "tibialis_anterior", area: "below_knee", koName: "전경골근(전경근)", enName: "Tibialis anterior",
       origin: "경골 외측과(Lateral condyle of tibia), 경골 상부 1/2 외측면, 골간막(Interosseous membrane)",
       insertion: "내측 설상골(Medial cuneiform), 제1중족골저(Base of 1st metatarsal)",
       innervation: "심비골신경(깊은종아리신경, Deep fibular/peroneal nerve)",
@@ -750,6 +868,78 @@
       innervation: "경골신경(정강신경, Tibial nerve)",
       action: "발목 발바닥굽힘(저측굴곡, Plantarflexion)",
       zone: "calf_back"
+    },
+    {
+      id: "popliteus", area: "below_knee", koName: "슬와근", enName: "Popliteus",
+      origin: "대퇴골 외측과 외측면(Lateral surface of lateral condyle of femur), 외측반월연골",
+      insertion: "경골 후면 상부 가자미근선 상방(Posterior surface of proximal tibia above soleal line)",
+      innervation: "경골신경(정강신경, Tibial nerve)",
+      action: "무릎 굽힘 개시, 폄 상태에서 경골 안쪽돌림(또는 대퇴골 가쪽돌림)으로 잠금 해제",
+      zone: "calf_back"
+    },
+    {
+      id: "tibialis_posterior", area: "below_knee", koName: "후경골근(후경근)", enName: "Tibialis posterior",
+      origin: "경골·비골 후면 상부(Proximal posterior tibia & fibula), 골간막(Interosseous membrane)",
+      insertion: "주상골(Navicular), 설상골(Cuneiforms), 입방골(Cuboid), 제2~4중족골저",
+      innervation: "경골신경(정강신경, Tibial nerve)",
+      action: "발목 발바닥굽힘(저측굴곡, Plantarflexion), 발 안쪽번짐(내번, Inversion), 발바닥 아치 지지",
+      zone: "calf_back"
+    },
+    {
+      id: "flexor_digitorum_longus", area: "below_knee", koName: "장지굴근", enName: "Flexor digitorum longus",
+      origin: "경골 후면 중간부(Medial part of posterior surface of tibia inferior to soleal line)",
+      insertion: "제2~5발가락 원위지골 기저부 저측(Plantar bases of distal phalanges of lateral 4 toes)",
+      innervation: "경골신경(정강신경, Tibial nerve)",
+      action: "제2~5발가락 굽힘(Toe flexion), 발목 발바닥굽힘(저측굴곡) 보조",
+      zone: "calf_back"
+    },
+    {
+      id: "extensor_hallucis_longus", area: "below_knee", koName: "장무지신근", enName: "Extensor hallucis longus",
+      origin: "비골 전면 중부(Middle part of anterior surface of fibula), 골간막(Interosseous membrane)",
+      insertion: "엄지발가락(제1족지) 원위지골 기저부 배측(Dorsal base of distal phalanx of great toe)",
+      innervation: "심비골신경(깊은종아리신경, Deep fibular/peroneal nerve)",
+      action: "엄지발가락 폄(Great toe extension), 발목 발등굽힘(배측굴곡) 보조",
+      zone: "calf_front"
+    },
+    {
+      id: "extensor_digitorum_brevis", area: "below_knee", koName: "단지신근", enName: "Extensor digitorum brevis",
+      origin: "종골 전·외측 상면(Superolateral surface of calcaneus)",
+      insertion: "제1~4발가락 신전건건막(Extensor expansions of toes 1-4)",
+      innervation: "심비골신경(깊은종아리신경, Deep fibular/peroneal nerve)",
+      action: "발가락 폄 보조(Toe extension)",
+      zone: "calf_front"
+    },
+    {
+      id: "extensor_digitorum_longus", area: "below_knee", koName: "장지신근", enName: "Extensor digitorum longus",
+      origin: "경골 외측과(Lateral condyle of tibia), 비골 전면 상부 3/4, 골간막(Interosseous membrane)",
+      insertion: "제2~5발가락 중·원위지골 신전건건막(Middle & distal phalanges of lateral 4 toes)",
+      innervation: "심비골신경(깊은종아리신경, Deep fibular/peroneal nerve)",
+      action: "제2~5발가락 폄(Toe extension), 발목 발등굽힘(배측굴곡)",
+      zone: "calf_front"
+    },
+    {
+      id: "fibularis_tertius", area: "below_knee", koName: "제3비골근", enName: "Fibularis tertius (Peroneus tertius)",
+      origin: "비골 전면 원위부(Distal anterior surface of fibula), 골간막(Interosseous membrane)",
+      insertion: "제5중족골저 배측(Dorsal surface of base of 5th metatarsal)",
+      innervation: "심비골신경(깊은종아리신경, Deep fibular/peroneal nerve)",
+      action: "발목 발등굽힘(배측굴곡), 발 가쪽번짐(외번, Eversion) 보조",
+      zone: "calf_front"
+    },
+    {
+      id: "fibularis_brevis", area: "below_knee", koName: "단비골근", enName: "Fibularis brevis (Peroneus brevis)",
+      origin: "비골 외측면 하부 2/3(Inferior two-thirds of lateral surface of fibula)",
+      insertion: "제5중족골조면(Tuberosity at base of 5th metatarsal)",
+      innervation: "천비골신경(얕은종아리신경, Superficial fibular/peroneal nerve)",
+      action: "발 가쪽번짐(외번, Eversion), 발목 발바닥굽힘(저측굴곡) 보조",
+      zone: "calf_front"
+    },
+    {
+      id: "fibularis_longus", area: "below_knee", koName: "장비골근", enName: "Fibularis longus (Peroneus longus)",
+      origin: "비골두 및 비골 외측면 상부 2/3(Head & superior two-thirds of lateral surface of fibula)",
+      insertion: "내측 설상골(Medial cuneiform), 제1중족골저(Base of 1st metatarsal)",
+      innervation: "천비골신경(얕은종아리신경, Superficial fibular/peroneal nerve)",
+      action: "발 가쪽번짐(외번, Eversion), 발목 발바닥굽힘(저측굴곡), 횡아치 지지",
+      zone: "calf_front"
     }
   ];
 
@@ -857,14 +1047,13 @@
     `;
   }
 
-  const STORAGE_KEY = "anatomy_wrong_ids_v2";
+  const STORAGE_KEY = "anatomy_wrong_ids_v3";
   let state = {
     tab: "study",
     areaFilter: "all",
     searchQuery: "",
-    viewAllCompact: false, // 한 번에 보기 토글
+    viewAllCompact: false,
     wrongIds: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
-    // 퀴즈 상태
     quizArea: "all",
     quizCount: 10,
     quizPool: [],
@@ -875,7 +1064,6 @@
     currentQuestion: null,
     isWrongReviewMode: false,
     showQuizOverview: false,
-    // 3D 연습장 상태
     flashArea: "all",
     flashIndex: 0,
     revealedFields: {}
@@ -918,7 +1106,6 @@
     return `<span class="area-tag ${info.badgeClass}">${info.label}</span>`;
   }
 
-  // 1. 근육 학습 탭 (구역 필터 + 한 번에 보기)
   function renderAreaFilterButtons(currentArea, handlerName) {
     return Object.entries(AREAS).map(([key, info]) => {
       const cnt = key === "all" ? MUSCLES.length : MUSCLES.filter(m => m.area === key).length;
@@ -1015,7 +1202,6 @@
     render();
   }
 
-  // 2. 구역별 퀴즈 + 한 번에 보기
   function shuffle(arr) {
     return [...arr].sort(() => Math.random() - 0.5);
   }
@@ -1202,7 +1388,6 @@
     `;
   }
 
-  // 3. 오답노트 탭
   function removeWrongItem(id) {
     state.wrongIds = state.wrongIds.filter(item => item !== id);
     saveWrongIds();
@@ -1267,7 +1452,6 @@
     `;
   }
 
-  // 4. 3D 단어 연습장
   function getFlashList() {
     return state.flashArea === "all"
       ? MUSCLES
